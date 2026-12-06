@@ -75,6 +75,19 @@ html.dark .fav{color:#3A4A6B}
 html.dark .fav.on{color:#FFB020}
 #fdl{color:#0A2A66}
 html.dark #fdl{color:#fff}
+/* === card actions + add-to-home banner === */
+.acts{display:flex;gap:5px;margin-top:6px}
+.acts a{box-sizing:border-box;flex:1 1 0;min-width:0;text-align:center;font-size:11px;font-weight:700;padding:5px 2px;border-radius:10px;border:1.2px solid #CFDAEE;background:#F7FAFF;color:#5A6B8C;text-decoration:none;white-space:nowrap;overflow:hidden}
+.acts a.sh{border-color:#BFEFD1;background:#F3FFF8;color:#128A45}
+html.dark .acts a{border-color:#2C3A5C;background:#16223A;color:#A9B8D4}
+html.dark .acts a.sh{border-color:#1F5B3C;background:#12281D;color:#5BE39A}
+#a2h{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:none}
+.a2h-c{position:relative;background:linear-gradient(160deg,#12203A,#0A2A66);color:#fff;border-radius:16px;padding:11px 14px 11px 40px;box-shadow:0 10px 26px #0a2a6655;display:flex;align-items:center;gap:10px}
+.a2h-i{font-size:22px;line-height:1}
+.a2h-t{font-size:13.5px;font-weight:800;line-height:1.35}
+.a2h-s{font-size:11.5px;color:#B9C7E2;margin-top:2px;line-height:1.45}
+#a2hx{position:absolute;top:5px;left:7px;background:none;border:0;color:#B9C7E2;font-size:15px;line-height:1;padding:5px;cursor:pointer;font-family:inherit}
+#a2hb{background:#FFB020;color:#0A2A66;border:0;border-radius:10px;padding:7px 12px;font-weight:800;font-size:12.5px;font-family:inherit;display:none;white-space:nowrap}
 </style>
 </head><body>
 <header><button id="dk" type="button" aria-label="الوضع الليلي">🌙</button><h1><span class="hp">📍</span> دليل نــــاي 🔍</h1><input id="q" placeholder="ابحث بالاسم أو التخصص أو العنوان أو الرقم..." oninput="r()"><div id="tabs"></div><div id="chips"></div><div id="sb"><span id="st">جاري التحديث...</span><button id="rf" onclick="App.refresh()">تحديث ↻</button></div><div id="off" style="display:none"><span id="offt"></span></div></header>
@@ -114,6 +127,11 @@ function secOf(x){return x.sec||"غير مصنف"}
 function tabs(){const el=document.getElementById("tabs");const hasF=FAV.length>0;const ss=[];D.forEach(x=>{if(x.sec&&ss.indexOf(x.sec)<0)ss.push(x.sec)});if(D.some(x=>!x.sec))ss.push("غير مصنف");if(!D.some(x=>x.sec)&&!hasF){el.style.display="none";if(SSELC)SSELC="";return}el.style.display="flex";if(SSELC&&ss.indexOf(SSELC)<0)SSELC="";let h=hasF?'<button class="tab ftab'+(FAVON?" on":"")+'" data-f="1">⭐ المفضلة</button>':"";h+=[""].concat(ss).map(sc=>'<button class="tab'+((sc===SSELC&&!FAVON)?" on":"")+'" data-s="'+esc(sc)+'">'+(sc?(ICON[sc]?ICON[sc]+" ":"")+esc(sc):"الكل")+"</button>").join("");el.innerHTML=h}
 document.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){SEL=b.getAttribute("data-j")||"";r()}});
 document.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){if(b.hasAttribute("data-f")){FAVON=!FAVON;SEL=""}else{FAVON=false;SSELC=b.getAttribute("data-s")||"";SEL=""}r()}});
+const PAGE_URL="https://kimosrour.github.io/dalil-nay/";
+const REPORT_NUM="201110269889";
+function cardShare(x){let t=(x.name||"")+(x.job?" - "+x.job:"");if(x.p1)t+="\nاتصال: "+x.p1;if(x.addr)t+="\n"+x.addr;t+="\nمن دليل ناي: "+PAGE_URL;return "https://wa.me/?text="+encodeURIComponent(t)}
+function cardReport(x){let t="الرقم ده غلط: "+(x.name||"")+(x.job?" - "+x.job:"")+(x.p1?" ("+x.p1+")":"");return "https://wa.me/"+REPORT_NUM+"?text="+encodeURIComponent(t)}
+function acts(x){return '<div class="acts"><a class="sh" target="_blank" rel="noopener" href="'+cardShare(x)+'">↗ مشاركة</a><a class="rp" target="_blank" rel="noopener" href="'+cardReport(x)+'">بلّغ عن رقم غلط</a></div>'}
 function r(){tabs();chips();const q=norm(document.getElementById("q").value.trim());
  const m=D.filter(x=>(!FAVON||FAV.indexOf(x.name)>=0)&&(!SSELC||secOf(x)===SSELC)&&(!SEL||x.job===SEL)&&(!q||norm([x.name,x.job,x.p1,x.p2,x.wa,x.addr,x.desc].join(" ")).includes(q)));
  m.sort((a,b)=>a.name.localeCompare(b.name,"ar"));
@@ -125,7 +143,7 @@ function r(){tabs();chips();const q=norm(document.getElementById("q").value.trim
   const NOLOC=function(v){v=(v||"").toString().replace(/\u0640+/g,"").replace(/[\s\u200b-\u200f\u202a-\u202e\ufeff\u00a0]+/g," ").trim();if(!v)return true;if(/^[-–—_.\/\\*+?!#xX0٠،,:;|~]+$/.test(v))return true;return /^(لا يوجد|لايوجد|لا توجد|مفيش|ما فيش|غير موجود|غير متاح|غير متوفر|بدون|فاضي|n\/?a|none|null|nil|no|-+|\?+|\.+|undefined)$/i.test(v)};const LNK=function(v){v=(v||"").toString().replace(/[\u200b-\u200f\u202a-\u202e\ufeff\u00a0]/g," ");var m=v.match(/https?:\/\/[^\s"<>]+/i);if(m)return m[0];m=v.match(/(?:^|\s)((?:www\.|maps\.app\.goo\.gl\/|goo\.gl\/maps|g\.page\/|maps\.google\.|google\.[a-z.]+\/maps)[^\s"<>]*)/i);return m?"https://"+m[1]:""};const lh=LNK(x.loc);if(lh)b+='<a class="m" href="'+esc(lh)+'"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:-3px;margin-left:5px"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>اللوكيشن</a>';
   const w=waHref(x);if(w)b+='<a class="w" href="'+w+'"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:-3px;margin-left:5px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>واتساب</a>';
   const w2=(x.p2&&x.p2!==x.p1)?waNum(x.p2):"";if(w2)b+='<a class="w" href="'+w2+'"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:-3px;margin-left:5px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>واتساب 2</a>';
-  return '<div class="card"><button class="fav'+(FAV.indexOf(x.name)>=0?' on':'')+'" type="button" data-n="'+esc(x.name)+'" aria-label="مفضلة">★</button><div class="n">'+esc(x.name)+'</div><div class="j">'+esc(x.job)+'</div>'+(x.addr?'<div class="ar">'+PIN+esc(x.addr)+'</div>':'')+(x.desc?'<div class="d">'+esc(x.desc)+'</div>':'')+'<div class="btns">'+b+'</div></div>'}).join("")}
+  return '<div class="card"><button class="fav'+(FAV.indexOf(x.name)>=0?' on':'')+'" type="button" data-n="'+esc(x.name)+'" aria-label="مفضلة">★</button><div class="n">'+esc(x.name)+'</div><div class="j">'+esc(x.job)+'</div>'+(x.addr?'<div class="ar">'+PIN+esc(x.addr)+'</div>':'')+(x.desc?'<div class="d">'+esc(x.desc)+'</div>':'')+'<div class="btns">'+b+'</div>'+acts(x)+'</div>'}).join("")}
 function csv(t){const rows=[];let row=[],f="",q=false;
  for(let i=0;i<t.length;i++){const c=t[i];
   if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
@@ -165,4 +183,22 @@ try{var c0=localStorage.getItem(KEY);if(c0)setCsv(c0)}catch(e){}
 window.addEventListener("load",function(){refresh()});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()});
 })();
-</script></body></html>
+</script><div id="a2h"><div class="a2h-c"><button id="a2hx" type="button" aria-label="إغلاق">✕</button><div class="a2h-i">📲</div><div style="flex:1 1 auto;min-width:0"><div class="a2h-t" id="a2ht">ضيف دليل ناي على شاشتك</div><div class="a2h-s" id="a2hs2"></div></div><button id="a2hb" type="button">تثبيت</button></div></div>
+<script>
+(function(){
+ var KEY="sn_a2hs",box=document.getElementById("a2h"),sb=document.getElementById("a2hs2"),btn=document.getElementById("a2hb");
+ function installed(){return (window.navigator.standalone===true)||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)}
+ if(installed())return;
+ try{if(localStorage.getItem(KEY)==="1")return}catch(e){}
+ var def=null;
+ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();def=e;if(btn)btn.style.display="inline-block"});
+ var ua=navigator.userAgent||"";
+ var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ if(ios){sb.textContent="اضغط زر المشاركة تحت الصفحة، وبعدها اختار «إضافة إلى الشاشة الرئيسية»."}
+ else{sb.textContent="من قائمة النقط فوق، اختار «إضافة إلى الشاشة الرئيسية»."}
+ setTimeout(function(){box.style.display="block"},1500);
+ document.getElementById("a2hx").onclick=function(){box.style.display="none";try{localStorage.setItem(KEY,"1")}catch(e){}};
+ if(btn)btn.onclick=function(){if(!def)return;def.prompt();def=null;btn.style.display="none";box.style.display="none";try{localStorage.setItem(KEY,"1")}catch(e){}};
+})();
+</script>
+</body></html>
