@@ -130,9 +130,7 @@ function tabs(){const el=document.getElementById("tabs");const hasF=FAV.length>0
 document.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){SEL=b.getAttribute("data-j")||"";r()}});
 document.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){if(b.hasAttribute("data-f")){FAVON=!FAVON;SEL=""}else{FAVON=false;SSELC=b.getAttribute("data-s")||"";SEL=""}r()}});
 const PAGE_URL="https://kimosrour.github.io/dalil-nay/";
-const REPORT_NUM="201110269889";
 function cardShare(x){let t=(x.name||"")+(x.job?" - "+x.job:"");if(x.p1)t+="\nاتصال: "+x.p1;if(x.addr)t+="\n"+x.addr;t+="\nمن دليل ناي: "+PAGE_URL;return "https://wa.me/?text="+encodeURIComponent(t)}
-function cardReport(x){let t="الرقم ده غلط: "+(x.name||"")+(x.job?" - "+x.job:"")+(x.p1?" ("+x.p1+")":"");return "https://wa.me/"+REPORT_NUM+"?text="+encodeURIComponent(t)}
 function acts(x){return ''}
 function r(){tabs();chips();const q=norm(document.getElementById("q").value.trim());
  const m=D.filter(x=>(!FAVON||FAV.indexOf(x.name)>=0)&&(!SSELC||secOf(x)===SSELC)&&(!SEL||x.job===SEL)&&(!q||norm([x.name,x.job,x.p1,x.p2,x.wa,x.addr,x.desc].join(" ")).includes(q)));
