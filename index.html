@@ -141,7 +141,15 @@ function parseExp(v){
  if(!v)return 0;
  var m,ok=function(d,mo){return d>=1&&d<=31&&mo>=1&&mo<=12};
  var end=function(y,mo,d){if(!(mo>=1&&mo<=12)||!(d>=1&&d<=31))return 0;var t=new Date(y,mo-1,d);if(t.getMonth()!==mo-1||t.getDate()!==d)return 0;return new Date(y,mo-1,d,23,59,59,999).getTime()};
- var pick=function(a,b,y){var r=(a<=31&&b<=12)?end(y,b,a):0;if(!r&&a<=12&&b<=31)r=end(y,a,b);return r};
+ var pick=function(a,b,y){
+  var df=(a<=31&&b<=12)?end(y,b,a):0, mf=(a<=12&&b<=31)?end(y,a,b):0;
+  if(!df&&!mf)return 0;
+  if(df&&!mf)return df;
+  if(mf&&!df)return mf;
+  var N=new Date(),t0=new Date(N.getFullYear(),N.getMonth(),N.getDate()).getTime();
+  if(a<=12&&b<=12&&new Date(y,b-1,a).getTime()<t0&&new Date(y,a-1,b).getTime()>=t0)return mf;
+  return df;
+ };
  m=v.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
  if(m&&ok(+m[3],+m[2]))return end(+m[1],+m[2],+m[3]);
  m=v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})\s*$/);
@@ -149,15 +157,7 @@ function parseExp(v){
  m=v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2})\s*$/);
  if(m)return pick(+m[1],+m[2],2000+ +m[3]);
  m=v.match(/^(\d{1,2})[-\/.](\d{1,2})\s*$/);
- if(m){
-  var a=+m[1],b=+m[2],N=new Date(),Y=N.getFullYear(),t0=new Date(Y,N.getMonth(),N.getDate()).getTime();
-  var df=(a<=31&&b<=12)?end(Y,b,a):0, mf=(a<=12&&b<=31)?end(Y,a,b):0;
-  if(!df&&!mf)return 0;
-  if(df&&!mf)return df;
-  if(mf&&!df)return mf;
-  if(a<=12&&b<=12&&new Date(Y,b-1,a).getTime()<t0&&new Date(Y,a-1,b).getTime()>=t0)return mf;
-  return df;
- }
+ if(m)return pick(+m[1],+m[2],new Date().getFullYear());
  return 0;
 }
 function hideAdSlot(){var box=document.getElementById("adslot");if(box){box.style.display="none";box.innerHTML=""}ADEXP=0;ADIMG=0;if(typeof adStart==="function")adStart()}
