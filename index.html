@@ -205,13 +205,14 @@ setInterval(adTick,60000);
 function sheetAd(A){
  try{
   if(!A||!A.length)return;
-  var h=A[0]||[],hi=-1,hl=-1,hx=-1,hn=-1,hd=-1,h1=-1,h2=-1,hf=-1,hw=-1,i,t;
+  var h=A[0]||[],hi=-1,hl=-1,hx=-1,hn=-1,hd=-1,h1=-1,h2=-1,hf=-1,hw=-1,hj=-1,i,t;
   for(i=0;i<h.length;i++){
    t=norm((h[i]||"").toString().trim());
    if(!t)continue;
    if(hi<0&&(t==="صوره اعلان"||t==="اعلان"||t==="بانر"||t==="صوره الاعلان"||t==="ad"||t==="ad image"||t==="ad img"||t==="banner"))hi=i;
    if(hl<0&&(t==="رابط الاعلان"||t==="لينك الاعلان"||t==="ad link"||t==="ad url"||t==="رابط"))hl=i;
    if(hx<0&&(t==="ينتهي في"||t==="ينتهي"||t==="تاريخ الانتهاء"||t==="انتهاء"||t==="حتي"||t==="expires"||t==="expiry"||t==="end date"))hx=i;
+   if(hj<0&&t==="التخصص")hj=i;
    if(hn<0&&t==="الاسم")hn=i;
    if(hd<0&&t==="الوصف")hd=i;
    if(h1<0&&(t==="الهاتف"||t==="رقم الهاتف"||t==="الموبايل"))h1=i;
@@ -226,6 +227,7 @@ function sheetAd(A){
    var row=A[i]||[];
    var a=(row[hi]||"").toString().trim();
    if(!/^(https?:\/\/|data:image\/)/i.test(a))continue;
+   if(hj>=0&&norm((row[hj]||"").toString().trim())!=="اعلان")continue;
    var b=g(row,hl),c=g(row,hx);
    var e=c?parseExp(c):0;
    if(e&&now>e)continue;
