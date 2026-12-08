@@ -166,7 +166,7 @@ function showAdSlot(im,lk,exp){
  if(!/^(https?:\/\/|data:image\/)/i.test(im)){hideAdSlot();return}
  if(exp&&Date.now()>exp){hideAdSlot();return}
  var inner='<div class="adw"><img class="adbg" alt="" aria-hidden="true" src="'+esc(im)+'"><img class="adfg" alt="إعلان" src="'+esc(im)+'" onerror="hideAdSlot()"><span class="tg">إعلان</span></div>';
- if(lk)inner='<a href="'+esc(lk)+'" rel="noopener">'+inner+'</a>';
+ if(lk&&lk!==im)inner='<a href="'+esc(lk)+'" target="_blank" rel="noopener">'+inner+'</a>';
  box.innerHTML=inner;box.style.display="block";
  ADIMG=1;adShow();
 }
