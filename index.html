@@ -198,12 +198,12 @@ function adGo(step){
 }
 function adSwipeBind(box){
  if(!box||box.__sw)return;box.__sw=1;
- var sx=0,sy=0,act=0,swiped=0,TH=36;
+ var sx=0,sy=0,act=0,swiped=0,swT=0,TH=36;
  function st(x,y){sx=x;sy=y;act=1;swiped=0}
  function en(x,y){
   if(!act)return;act=0;
   var dx=x-sx,dy=y-sy;
-  if(Math.abs(dx)>=TH&&Math.abs(dx)>Math.abs(dy)*1.4){swiped=1;adGo(dx<0?1:-1)}
+  if(Math.abs(dx)>=TH&&Math.abs(dx)>Math.abs(dy)*1.4){swiped=1;swT=Date.now();adGo(dx<0?1:-1)}
  }
  box.addEventListener("touchstart",function(e){var t=e.touches&&e.touches[0];if(t)st(t.clientX,t.clientY)},{passive:true});
  box.addEventListener("touchend",function(e){var t=e.changedTouches&&e.changedTouches[0];if(t)en(t.clientX,t.clientY)},{passive:true});
@@ -213,7 +213,7 @@ function adSwipeBind(box){
  box.addEventListener("mouseleave",function(){act=0});
  box.addEventListener("dragstart",function(e){e.preventDefault()});
  box.addEventListener("click",function(e){
-  if(swiped){swiped=0;e.preventDefault();e.stopPropagation()}
+  if(swiped&&Date.now()-swT<600){swiped=0;e.preventDefault();e.stopPropagation()}else{swiped=0}
  },true);
 }
 function adStart2(){
