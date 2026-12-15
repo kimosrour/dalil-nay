@@ -315,7 +315,7 @@ function csv(t){const rows=[];let row=[],f="",q=false;
   else f+=c}
  if(f||row.length){row.push(f);rows.push(row)}return rows}
 function hdrMap(A){try{const h=(A[0]||[]).map(v=>norm((v||"").toString().trim()));const f=function(){for(let k=0;k<arguments.length;k++){const i=h.indexOf(norm(arguments[k]));if(i>=0)return i}return -1};const m={n:f("م"),name:f("الاسم"),job:f("التخصص"),p1:f("الهاتف","رقم الهاتف","الموبايل"),p2:f("الهاتف 2","الهاتف2","رقم 2"),addr:f("العنوان"),desc:f("الوصف"),fb:f("صفحتة على فيسبوك","صفحته على فيسبوك","فيسبوك"),sec:f("القسم","قسم","section"),loc:f("الموقع","اللوكيشن","لوكيشن","موقع","maps","map","location"),img:f("صورة","صوره","image","img"),wa:f("واتساب","الواتساب","رقم الواتساب","whatsapp","واتس"),hot:f("الأكثر طلبًا","الأكثر طلبا","الاكثر طلبا","الاكثر طلبًا","most requested","most","hot")};if(m.name<0||m.p1<0)return null;return m}catch(e){return null}}
-function setCsv(t){try{const A=csv(t);if(!A.length)return;const H=hdrMap(A)||{img:-1,n:0,name:1,job:2,p1:3,p2:4,addr:5,desc:6,fb:7,wa:-1,hot:-1};const g=(r,k)=>{const i=H[k];return (i>=0&&i!==undefined&&i!==null)?((r[i]||"").toString().trim()):""};const R=A.slice(1).filter(x=>x.length>1&&(x[H.name]||"").trim());if(!R.length)return;ALLR=R;D=R.map(x=>({n:g(x,"n"),name:g(x,"name"),job:g(x,"job"),p1:g(x,"p1"),p2:g(x,"p2"),addr:g(x,"addr").replace(/^ـ+$/,""),desc:g(x,"desc"),fb:g(x,"fb"),wa:g(x,"wa"),img:g(x,"img"),sec:g(x,"sec"),loc:g(x,"loc"),hot:isYes(g(x,"hot"))}));ADS=D.filter(x=>x.job.trim()==="إعلان");D=D.filter(x=>x.job.trim()!=="إعلان");r();sheetAd(A)}catch(e){}}
+function setCsv(t){try{const A=csv(t);if(!A.length)return;const H=hdrMap(A)||{img:-1,n:0,name:1,job:2,p1:3,p2:4,addr:5,desc:6,fb:7,wa:-1,hot:-1};const g=(r,k)=>{const i=H[k];return (i>=0&&i!==undefined&&i!==null)?((r[i]||"").toString().trim()):""};const R=A.slice(1).filter(x=>x.length>1&&(x[H.name]||"").trim());if(!R.length)return;ALLR=R;D=R.map(x=>({n:g(x,"n"),name:g(x,"name"),job:g(x,"job"),p1:g(x,"p1"),p2:g(x,"p2"),addr:g(x,"addr").replace(/^ـ+$/,""),desc:g(x,"desc"),fb:g(x,"fb"),wa:g(x,"wa"),img:g(x,"img"),sec:g(x,"sec"),loc:g(x,"loc"),hot:false}));ADS=D.filter(x=>x.job.trim()==="إعلان");D=D.filter(x=>x.job.trim()!=="إعلان");r();sheetAd(A)}catch(e){}}
 r();
 
 var CTR="https://script.google.com/macros/s/AKfycbwY-avA7CYB_Vpsv-9RvbaJqFfEqGMG52CEH5w4IyVA_5MB1e4Jxp-DQBn-ikr61dYx/exec";
@@ -346,7 +346,80 @@ try{var c0=localStorage.getItem(KEY);if(c0)setCsv(c0)}catch(e){}
 window.addEventListener("load",function(){refresh()});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()});
 })();
-</script><div id="a2h"><div class="a2h-c"><button id="a2hx" type="button" aria-label="إغلاق">✕</button><div class="a2h-i">📲</div><div style="flex:1 1 auto;min-width:0"><div class="a2h-t" id="a2ht">ضيف دليل ناي على شاشتك</div><div class="a2h-s" id="a2hs2"></div></div><button id="a2hb" type="button">تثبيت</button></div></div>
+</script><script>/* real tap counter driving the «الأكثر طلبًا» badge */
+(function(){
+ var NS="kimosrour.github.io",API="https://abacus.jasoncameron.dev",TTL=3*60*60*1000,MIN=2,TOP=3,GAP=400;
+ var C={},HOTSET={},Q=[],RUN=false;
+ function ls(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+ function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+ function slug(n){var h=2166136261,i;for(i=0;i<n.length;i++){h^=n.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return "t"+h.toString(36)}
+ try{var raw=ls("sn_taps");C=raw?JSON.parse(raw):{}}catch(e){C={}}
+ if(!C||typeof C!=="object"||C instanceof Array)C={};
+ function save(){ss("sn_taps",JSON.stringify(C))}
+ function names(){var out=[],seen={},i,n;try{for(i=0;i<D.length;i++){n=D[i]&&D[i].name;if(n&&!seen[n]){seen[n]=1;out.push(n)}}}catch(e){}return out}
+ function q(path,cb){try{
+   var x=new XMLHttpRequest();x.open("GET",API+path,true);x.timeout=9000;
+   x.onreadystatechange=function(){if(x.readyState!==4)return;var j=null;try{j=JSON.parse(x.responseText)}catch(e){j=null}cb(x.status,j)};
+   x.send();
+ }catch(e){cb(0,null)}}
+ function enq(path,cb,front){var it={p:path,cb:cb};if(front)Q.unshift(it);else Q.push(it);run()}
+ function run(){if(RUN||!Q.length)return;RUN=true;var it=Q.shift();
+   q(it.p,function(st,j){try{it.cb(st,j)}catch(e){}setTimeout(function(){RUN=false;run()},GAP)})}
+ function paint(){try{
+   var cards=document.querySelectorAll("#l .card"),i,c,f,nm,has,want,j2,sp;
+   for(i=0;i<cards.length;i++){c=cards[i];f=c.querySelector(".fav");nm=f?(f.getAttribute("data-n")||""):"";
+     if(!nm)continue;want=!!HOTSET[nm];has=c.querySelector(".hot");
+     if(want&&!has){j2=c.querySelector(".j");if(!j2)continue;
+       sp=document.createElement("span");sp.className="hot alt";sp.textContent="🔥 الأكثر طلبًا";
+       if(j2.insertAdjacentElement)j2.insertAdjacentElement("afterend",sp);else j2.parentNode.insertBefore(sp,j2.nextSibling);
+     }else if(!want&&has){has.parentNode.removeChild(has)}
+   }
+ }catch(e){}}
+ function apply(){try{
+   var ns=names(),i,arr=[],set={};
+   for(i=0;i<ns.length;i++)arr.push({n:ns[i],c:(C[slug(ns[i])]||0)});
+   arr.sort(function(a,b){return b.c-a.c||(a.n<b.n?-1:a.n>b.n?1:0)});
+   for(i=0;i<arr.length&&i<TOP;i++){if(arr[i].c>=MIN)set[arr[i].n]=1}
+   HOTSET=set;
+   for(i=0;i<D.length;i++)D[i].hot=!!set[D[i].name];
+   paint();
+ }catch(e){}}
+ function pend(s){var a=[];try{a=JSON.parse(ls("sn_pend")||"[]")||[]}catch(e){a=[]}if(a.indexOf(s)<0)a.push(s);if(a.length>60)a=a.slice(-60);ss("sn_pend",JSON.stringify(a))}
+ function flush(){var a=[];try{a=JSON.parse(ls("sn_pend")||"[]")||[]}catch(e){a=[]}if(!a.length)return;ss("sn_pend","[]");
+   for(var i=0;i<a.length;i++)(function(s){enq("/hit/"+NS+"/"+s,function(st,j){
+     if(st===429||st===0||st>=500)pend(s);else if(j&&typeof j.value==="number"){C[s]=j.value;save();apply()}
+   },true)})(a[i])}
+ var busy=false;
+ function refresh(){if(busy)return;var t=0;try{t=parseInt(ls("sn_taps_t"),10)||0}catch(e){t=0}
+   if(Date.now()-t<TTL)return;busy=true;ss("sn_taps_t",String(Date.now()));
+   var ns=names();
+   for(var i=0;i<ns.length;i++)(function(nm){var s=slug(nm);enq("/get/"+NS+"/"+s,function(st,j){
+     if(j&&typeof j.value==="number"){C[s]=j.value;save()}
+     if(nm===ns[ns.length-1]){busy=false;apply()}
+   })})(ns[i]);
+   setTimeout(function(){busy=false},2000+ns.length*GAP+4000)}
+ function tap(name){if(!name)return;var s=slug(name),d={};
+   try{d=JSON.parse(ls("sn_tapped")||"{}")||{}}catch(e){d={}}
+   if(d[s])return;d[s]=1;ss("sn_tapped",JSON.stringify(d));
+   C[s]=(C[s]||0)+1;save();
+   setTimeout(apply,900);
+   enq("/hit/"+NS+"/"+s,function(st,j){if(st===429||st===0||st>=500)pend(s);else if(j&&typeof j.value==="number"){C[s]=j.value;save();setTimeout(apply,300)}},true)}
+ document.addEventListener("click",function(ev){try{
+   var a=ev.target&&ev.target.closest?ev.target.closest(".card a[href]"):null;if(!a)return;
+   var h=(a.getAttribute("href")||"").toLowerCase();
+   if(h.indexOf("tel:")!==0&&h.indexOf("wa.me")<0&&h.indexOf("api.whatsapp")<0&&h.indexOf("whatsapp:")!==0)return;
+   var card=a.closest(".card"),nm="";
+   if(card){var f=card.querySelector(".fav");nm=f?(f.getAttribute("data-n")||""):"";
+     if(!nm){var e=card.querySelector(".n");nm=e?e.textContent.replace(/^\s+|\s+$/g,""):""}}
+   tap(nm)
+ }catch(e){}},true);
+ if(typeof window.setCsv==="function"){var _s=window.setCsv;window.setCsv=function(t){try{_s(t)}catch(e){}apply();refresh()}}
+ window.addEventListener("load",function(){apply();setTimeout(function(){flush();refresh()},2200)});
+ document.addEventListener("visibilitychange",function(){if(!document.hidden){apply();refresh()}});
+ apply();
+})();
+</script>
+<div id="a2h"><div class="a2h-c"><button id="a2hx" type="button" aria-label="إغلاق">✕</button><div class="a2h-i">📲</div><div style="flex:1 1 auto;min-width:0"><div class="a2h-t" id="a2ht">ضيف دليل ناي على شاشتك</div><div class="a2h-s" id="a2hs2"></div></div><button id="a2hb" type="button">تثبيت</button></div></div>
 <script>
 (function(){
  var KEY="sn_a2hs",box=document.getElementById("a2h"),sb=document.getElementById("a2hs2"),btn=document.getElementById("a2hb");
