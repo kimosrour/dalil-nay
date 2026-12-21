@@ -18,7 +18,7 @@ h1{margin:0 0 8px;font-size:20px;font-weight:800;color:#FFB020;text-align:center
 input{width:100%;box-sizing:border-box;padding:8px 14px;font:600 15px Cairo,sans-serif;border:2px solid transparent;border-radius:12px;background:#fff;color:#0B1B3A;outline:none}
 input:focus{border-color:#FFB020}
 #c{padding:12px 18px 2px;font-size:13px;font-weight:600;color:#5A6B8C}
-.card{background:#fff;margin:10px 14px;padding:14px 16px;border-radius:18px;box-shadow:0 4px 14px #0a2a6618;border-right:5px solid #FFB020}
+#ntc{display:none;position:relative;margin:0;padding:10px 14px 10px 44px;background:linear-gradient(135deg,#0A2A66,#1B4F9C);color:#fff;font-size:13.5px;font-weight:700;line-height:1.45;text-align:right;border-bottom:1px solid #ffffff26}#ntc .ntc-x{position:absolute;top:50%;left:8px;transform:translateY(-50%);background:none;border:0;color:#CFE0FF;font-size:15px;line-height:1;padding:6px;cursor:pointer;font-family:inherit}html.dark #ntc{background:linear-gradient(135deg,#0B1B3A,#12305E);color:#DCE7FF;border-bottom-color:#ffffff1a}.card{background:#fff;margin:10px 14px;padding:14px 16px;border-radius:18px;box-shadow:0 4px 14px #0a2a6618;border-right:5px solid #FFB020}
 .n{font-weight:800;font-size:18px;color:#0A2A66}
 .hot{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;line-height:1;padding:3px 9px;border-radius:999px;background:linear-gradient(135deg,#FFB020,#F97316);color:#0A2A66;box-shadow:0 2px 6px #f9731633;white-space:nowrap;vertical-align:2px;margin-inline-start:8px}.hot.alt{margin:6px 0 8px;margin-inline-start:6px;vertical-align:1px}html.dark .hot{background:linear-gradient(135deg,#FFC24D,#FB923C);color:#0A2A66;box-shadow:0 2px 8px #00000066}.j{display:inline-block;color:#B45F00;background:#FFF1D6;margin:6px 0 8px;padding:2px 12px;border-radius:20px;font-size:14px;font-weight:700}
 .a{color:#42526F;font-size:14px;font-weight:500}
@@ -108,6 +108,7 @@ html.dark #adslot .tg{background:#FFB020;color:#0A2A66}
 </style>
 </head><body>
 <header><button id="dk" type="button" aria-label="الوضع الليلي">🌙</button><h1><span class="hp">📍</span> دليل نــــاي 🔍</h1><input id="q" placeholder="ابحث بالاسم أو التخصص أو العنوان أو الرقم..." oninput="r()"><div id="tabs"></div><div id="chips"></div><div id="sb"><span id="st">جاري التحديث...</span><button id="rf" onclick="App.refresh()">تحديث ↻</button></div><div id="off" style="display:none"><span id="offt"></span></div></header>
+<div id="ntc" style="display:none"></div>
 <div id="adzone"><div id="bn"><div class="ad"><div class="n">يامرحب، نورت يافندم🫱🏻‍🫲🏼</div><div class="btns"></div></div></div><div id="adslot" style="display:none"></div></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 8px;padding:12px 18px 2px"><div style="display:flex;align-items:baseline;gap:8px;flex:0 0 auto"><div id="c" style="padding:0;flex:0 0 auto"></div><button id="shd" type="button" onclick="shareDir()">↗ شارك الدليل</button></div><div id="onl" style="font-size:12px;font-weight:600;color:#8C9AB4;flex:1 1 auto;min-width:0"></div></div><div id="l"></div><div id="ab" style="display:none"><div class="card" style="text-align:center"><div class="n">تم تصميم التطبيق بواسطة Kimo SrOur</div><div class="j">للتواصل</div><div class="btns" style="justify-content:center"><a class="f" id="dl" href="https://www.facebook.com/KimoSrOurr"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align:-3px;margin-left:5px"><path d="M22 12a10 10 0 1 0-11.600 9.900v-7H7.900V12h2.500V9.800c0-2.500 1.500-3.900 3.800-3.900 1.100 0 2.200.2 2.200.2v2.500h-1.300c-1.200 0-1.600.8-1.600 1.600V12h2.800l-.4 2.900h-2.300v7A10 10 0 0 0 22 12z"/></svg>فيسبوك</a></div></div></div><div style="text-align:center;padding:16px"><a id="fdl" href="#" onclick="tg();return false" style="font-size:15px;font-weight:700">💬 تواصل مع مصمم التطبيق</a></div>
 <script>
 let D=[{"n": 1, "name": "مجدى جمعة", "job": "كتب خارجية", "p1": "01116755710", "p2": "01116755710", "addr": "", "desc": "", "fb": "https://2u.pw/c8u83SB4"}, {"n": 2, "name": "م/ طوخى عطية", "job": "صيانة شاشات تليفزيون", "p1": "01146173647", "p2": "01146173647", "addr": "شارع صيدلية عزبة عطية", "desc": "", "fb": "https://2u.pw/Ys2mPGdo"}, {"n": 3, "name": "إسلام فريج الشاذلى", "job": "تصميم وتفصيل ستائر", "p1": "01116682180", "p2": "01116682180", "addr": "الحمزاوى الكبير - شارع الأزهر", "desc": "", "fb": "https://2u.pw/5w6qolTR"}, {"n": 4, "name": "إسماعيل صلاح على الدين", "job": "معرض السعودية لتجهيز العرائس", "p1": "01101362148", "p2": "01101362148", "addr": "نــاى - بجوار المقابر", "desc": "", "fb": "https://2u.pw/qdAqtB0Z"}, {"n": 5, "name": "أحمد عبدالمنعم (القليوبى)", "job": "مصمم ومنفذ ديكورات", "p1": "01503685017", "p2": "01503685017", "addr": "طنان - أرض المعارض", "desc": "", "fb": "https://2u.pw/eKbhwdtU"}, {"n": 6, "name": "أحمد العزب", "job": "دهانات و ديكور", "p1": "01020095470", "p2": "01020095470", "addr": "", "desc": "", "fb": "https://2u.pw/rQnqZjbl"}, {"n": 7, "name": "أحمد طه النجار", "job": "آثاث منزلى وموبيليا وركن", "p1": "01117801520", "p2": "01117801520", "addr": "", "desc": "", "fb": "https://2u.pw/XTrRNKbk"}, {"n": 8, "name": "أدهم الطنانى", "job": "نجار موبيليا وركن", "p1": "01142232626", "p2": "01142232626", "addr": "", "desc": "", "fb": "https://2u.pw/De7aR9Ae"}, {"n": 9, "name": "أحمد عبدالله أبو عرب", "job": "معرض أدوات منزلية وملابس جاهزة", "p1": "01020886166", "p2": "01020886166", "addr": "نــاى - بجوار مسجد الأوقاف", "desc": "", "fb": "https://2u.pw/A3gaDlx1"}, {"n": 10, "name": "سيد عكاشة", "job": "سيراميك عكاشة", "p1": "01146862309", "p2": "01146862309", "addr": "نــاى - بجوار المقابر", "desc": "", "fb": "https://2u.pw/yM7T39Cl"}, {"n": 11, "name": "هيثم عكاشة", "job": "تركيب سيراميك وبورسلين", "p1": "01140252717", "p2": "01140252717", "addr": "", "desc": "", "fb": "https://2u.pw/O1lING9m"}, {"n": 12, "name": "وائل رزق", "job": "ترزى", "p1": "01126732720", "p2": "01126732720", "addr": "نــاى - بجوار محل محمد عبده ليزا", "desc": "", "fb": "https://2u.pw/xJgi9zDK"}, {"n": 13, "name": "إمام الخطيرى", "job": "ملابس وتجهيز عرائس", "p1": "01126301777", "p2": "01126301777", "addr": "نــاى - بجوار مسجد النمر", "desc": "", "fb": "https://2u.pw/UssEXKDK"}, {"n": 14, "name": "أحمد جمال", "job": "جبس بورد", "p1": "01121167464", "p2": "01121167464", "addr": "", "desc": "", "fb": "https://2u.pw/ZIP4mdKu"}, {"n": 15, "name": "هاشم أمين", "job": "أدوات مدرسية", "p1": "01032029929", "p2": "01032029929", "addr": "", "desc": "", "fb": "https://2u.pw/SdoKCEni"}, {"n": 16, "name": "إبراهيم كمال", "job": "صيانة ثلاجات", "p1": "01097054930", "p2": "01097054930", "addr": "", "desc": "", "fb": "https://2u.pw/InrXAH4d"}, {"n": 17, "name": "محمد فوزى", "job": "مكتبة", "p1": "01224870705", "p2": "01224870705", "addr": "ناى - أمام مدرسة الشهيد هشام عاشور", "desc": "", "fb": "https://2u.pw/PRB5Rwr9"}, {"n": 18, "name": "محمد سعيد", "job": "معرض أجهزة كهربائية", "p1": "01110732233", "p2": "01110732233", "addr": "نــاى - أمام مزلقان رمادة", "desc": "", "fb": "https://2u.pw/YMpaVJsH"}, {"n": 19, "name": "د/علاء بيومى", "job": "دكتور باطنة", "p1": "01091722737", "p2": "01091722737", "addr": "نـاى - فوق صيدلية د/آيات على موسى", "desc": "", "fb": "https://2u.pw/3yuLFIg9"}, {"n": 20, "name": "عبدالله جرانه", "job": "محاسب قانونى", "p1": "01124500981", "p2": "01124500981", "addr": "", "desc": "", "fb": "https://2u.pw/kampdKcr"}, {"n": 21, "name": "أحمد مصطفى", "job": "برامج محاسبة تجارية", "p1": "01009749732", "p2": "01009749732", "addr": "", "desc": "", "fb": "https://2u.pw/qc8qBOmg"}, {"n": 22, "name": "ميزو سرور", "job": "مستحضرات تجميل و أدوات منزلية", "p1": "01123315204", "p2": "01123315204", "addr": "", "desc": "", "fb": "https://2u.pw/IUSfqKKN"}, {"n": 23, "name": "محمود مرعى", "job": "كهربائى", "p1": "01122860410", "p2": "01122860410", "addr": "", "desc": "", "fb": "https://2u.pw/yvKw3NWs"}, {"n": 24, "name": "محمد رجب", "job": "فنى تكييف", "p1": "01120096338", "p2": "01120096338", "addr": "", "desc": "", "fb": "https://2u.pw/ujiEA4g5"}, {"n": 25, "name": "محمد رضا صويرة", "job": "تركيب كاميرات مراقبة", "p1": "01067240776", "p2": "01067240776", "addr": "", "desc": "", "fb": "https://2u.pw/T4rSvOvr"}];
@@ -280,6 +281,25 @@ const PAGE_URL="https://kimosrour.github.io/dalil-nay/";
 function cardShare(x){let t=(x.name||"")+(x.job?" - "+x.job:"");if(x.p1)t+="\nاتصال: "+x.p1;if(x.addr)t+="\n"+x.addr;t+="\nمن دليل ناي: "+PAGE_URL;return "https://wa.me/?text="+encodeURIComponent(t)}
 function acts(x){return ''}
 function shareDir(){var u="https://kimosrour.github.io/dalil-nay/";var t="دليل ناي - دليل صنايعية ناي\n"+u;if(navigator.share){navigator.share({title:"دليل ناي",text:"دليل صنايعية ناي",url:u}).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")}}
+function noticeText(A,H){
+ try{
+  var i=(H&&H.ntc!=null)?H.ntc:-1,k,v;
+  if(i<0)return "";
+  for(k=1;k<A.length;k++){v=(A[k][i]||"").toString().trim();if(v)return v}
+  return "";
+ }catch(e){return ""}
+}
+function showNotice(t){
+ var b=document.getElementById("ntc");if(!b)return;
+ var m=(t||"").toString().trim();
+ if(!m){b.style.display="none";b.innerHTML="";return}
+ var dis="";try{dis=localStorage.getItem("sn_ntc")||""}catch(e){}
+ if(dis===m){b.style.display="none";return}
+ b.innerHTML='<span class="ntc-t">'+esc(m)+'</span><button class="ntc-x" type="button" aria-label="إغلاق">✕</button>';
+ b.style.display="block";
+ var x=b.querySelector(".ntc-x");
+ if(x)x.onclick=function(){b.style.display="none";try{localStorage.setItem("sn_ntc",m)}catch(e){}};
+}
 function dayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function daySeedFor(k){var h=2166136261,i;for(i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function shuffleIdx(n,seed){var idx=[],i;for(i=0;i<n;i++)idx.push(i);var a=seed>>>0;var rnd=function(){a=(a+0x6D2B79F5)>>>0;var t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296};for(i=n-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t2=idx[i];idx[i]=idx[j];idx[j]=t2}return idx}
@@ -314,8 +334,8 @@ function csv(t){const rows=[];let row=[],f="",q=false;
   else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=""}
   else f+=c}
  if(f||row.length){row.push(f);rows.push(row)}return rows}
-function hdrMap(A){try{const h=(A[0]||[]).map(v=>norm((v||"").toString().trim()));const f=function(){for(let k=0;k<arguments.length;k++){const i=h.indexOf(norm(arguments[k]));if(i>=0)return i}return -1};const m={n:f("م"),name:f("الاسم"),job:f("التخصص"),p1:f("الهاتف","رقم الهاتف","الموبايل"),p2:f("الهاتف 2","الهاتف2","رقم 2"),addr:f("العنوان"),desc:f("الوصف"),fb:f("صفحتة على فيسبوك","صفحته على فيسبوك","فيسبوك"),sec:f("القسم","قسم","section"),loc:f("الموقع","اللوكيشن","لوكيشن","موقع","maps","map","location"),img:f("صورة","صوره","image","img"),wa:f("واتساب","الواتساب","رقم الواتساب","whatsapp","واتس"),hot:f("الأكثر طلبًا","الأكثر طلبا","الاكثر طلبا","الاكثر طلبًا","most requested","most","hot")};if(m.name<0||m.p1<0)return null;return m}catch(e){return null}}
-function setCsv(t){try{const A=csv(t);if(!A.length)return;const H=hdrMap(A)||{img:-1,n:0,name:1,job:2,p1:3,p2:4,addr:5,desc:6,fb:7,wa:-1,hot:-1};const g=(r,k)=>{const i=H[k];return (i>=0&&i!==undefined&&i!==null)?((r[i]||"").toString().trim()):""};const R=A.slice(1).filter(x=>x.length>1&&(x[H.name]||"").trim());if(!R.length)return;ALLR=R;D=R.map(x=>({n:g(x,"n"),name:g(x,"name"),job:g(x,"job"),p1:g(x,"p1"),p2:g(x,"p2"),addr:g(x,"addr").replace(/^ـ+$/,""),desc:g(x,"desc"),fb:g(x,"fb"),wa:g(x,"wa"),img:g(x,"img"),sec:g(x,"sec"),loc:g(x,"loc"),hot:false}));ADS=D.filter(x=>x.job.trim()==="إعلان");D=D.filter(x=>x.job.trim()!=="إعلان");r();sheetAd(A)}catch(e){}}
+function hdrMap(A){try{const h=(A[0]||[]).map(v=>norm((v||"").toString().trim()));const f=function(){for(let k=0;k<arguments.length;k++){const i=h.indexOf(norm(arguments[k]));if(i>=0)return i}return -1};const m={n:f("م"),name:f("الاسم"),job:f("التخصص"),p1:f("الهاتف","رقم الهاتف","الموبايل"),p2:f("الهاتف 2","الهاتف2","رقم 2"),addr:f("العنوان"),desc:f("الوصف"),fb:f("صفحتة على فيسبوك","صفحته على فيسبوك","فيسبوك"),sec:f("القسم","قسم","section"),loc:f("الموقع","اللوكيشن","لوكيشن","موقع","maps","map","location"),img:f("صورة","صوره","image","img"),wa:f("واتساب","الواتساب","رقم الواتساب","whatsapp","واتس"),hot:f("الأكثر طلبًا","الأكثر طلبا","الاكثر طلبا","الاكثر طلبًا","most requested","most","hot"),ntc:f("إشعار","اشعار","الإشعار","الاشعار","notification","msg")};if(m.name<0||m.p1<0)return null;return m}catch(e){return null}}
+function setCsv(t){try{const A=csv(t);if(!A.length)return;const H=hdrMap(A)||{img:-1,n:0,name:1,job:2,p1:3,p2:4,addr:5,desc:6,fb:7,wa:-1,hot:-1,ntc:-1};const g=(r,k)=>{const i=H[k];return (i>=0&&i!==undefined&&i!==null)?((r[i]||"").toString().trim()):""};const R=A.slice(1).filter(x=>x.length>1&&(x[H.name]||"").trim());if(!R.length)return;ALLR=R;D=R.map(x=>({n:g(x,"n"),name:g(x,"name"),job:g(x,"job"),p1:g(x,"p1"),p2:g(x,"p2"),addr:g(x,"addr").replace(/^ـ+$/,""),desc:g(x,"desc"),fb:g(x,"fb"),wa:g(x,"wa"),img:g(x,"img"),sec:g(x,"sec"),loc:g(x,"loc"),hot:isYes(g(x,"hot"))}));ADS=D.filter(x=>x.job.trim()==="إعلان");D=D.filter(x=>x.job.trim()!=="إعلان");showNotice(noticeText(A,H));r();sheetAd(A)}catch(e){}}
 r();
 
 var CTR="https://script.google.com/macros/s/AKfycbwY-avA7CYB_Vpsv-9RvbaJqFfEqGMG52CEH5w4IyVA_5MB1e4Jxp-DQBn-ikr61dYx/exec";
@@ -346,91 +366,7 @@ try{var c0=localStorage.getItem(KEY);if(c0)setCsv(c0)}catch(e){}
 window.addEventListener("load",function(){refresh()});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()});
 })();
-</script><script>/* real tap counter driving the «الأكثر طلبًا» badge */
-(function(){
- var NS="kimosrour.github.io",API="https://abacus.jasoncameron.dev",TTL=3*60*60*1000,MIN=5,TOP=3,GAP=400,TMO=8000;
- var C={},HOTSET={},Q=[],RUN=false,RUNT=0;
- function ls(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
- function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
- function slug(n){var h=2166136261,i;for(i=0;i<n.length;i++){h^=n.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return "t"+h.toString(36)}
- try{var raw=ls("sn_taps");C=raw?JSON.parse(raw):{}}catch(e){C={}}
- if(!C||typeof C!=="object"||C instanceof Array)C={};
- function save(){ss("sn_taps",JSON.stringify(C))}
- function names(){var out=[],seen={},i,n;try{for(i=0;i<D.length;i++){n=D[i]&&D[i].name;if(n&&!seen[n]){seen[n]=1;out.push(n)}}}catch(e){}return out}
- function q(path,cb){var done=false;
-   function fin(st,j){if(done)return;done=true;cb(st,j)}
-   function parse(t){try{return JSON.parse(t)}catch(e){return null}}
-   try{
-     var x=new XMLHttpRequest();x.open("GET",API+path,true);x.timeout=TMO;
-     x.onreadystatechange=function(){if(x.readyState===4)fin(x.status,parse(x.responseText))};
-     x.onerror=function(){fin(0,null)};x.ontimeout=function(){fin(0,null)};x.onabort=function(){fin(0,null)};
-     x.send();
-   }catch(e){fin(0,null)}}
- function next(){RUN=false;run()}
- function run(){if(RUN||!Q.length)return;RUN=true;var it=Q.shift(),moved=false;
-   var wd=setTimeout(function(){if(moved)return;moved=true;next()},TMO+1500);
-   q(it.p,function(st,j){if(moved)return;moved=true;clearTimeout(wd);
-     try{it.cb(st,j)}catch(e){}
-     setTimeout(next,GAP)})}
- function enq(path,cb,front){var it={p:path,cb:cb};if(front)Q.unshift(it);else Q.push(it);run()}
- function paint(){try{
-   var cards=document.querySelectorAll("#l .card"),i,c,f,nm,has,want,j2,sp;
-   for(i=0;i<cards.length;i++){c=cards[i];f=c.querySelector(".fav");nm=f?(f.getAttribute("data-n")||""):"";
-     if(!nm)continue;want=!!HOTSET[nm];has=c.querySelector(".hot");
-     if(want&&!has){j2=c.querySelector(".j");if(!j2)continue;
-       sp=document.createElement("span");sp.className="hot alt";sp.textContent="🔥 الأكثر طلبًا";
-       if(j2.insertAdjacentElement)j2.insertAdjacentElement("afterend",sp);else j2.parentNode.insertBefore(sp,j2.nextSibling);
-     }else if(!want&&has){has.parentNode.removeChild(has)}
-   }
- }catch(e){}}
- function apply(){try{
-   var ns=names(),i,arr=[],set={};
-   for(i=0;i<ns.length;i++)arr.push({n:ns[i],c:(C[slug(ns[i])]||0)});
-   arr.sort(function(a,b){return b.c-a.c||(a.n<b.n?-1:a.n>b.n?1:0)});
-   for(i=0;i<arr.length&&i<TOP;i++){if(arr[i].c>=MIN)set[arr[i].n]=1}
-   HOTSET=set;
-   for(i=0;i<D.length;i++)D[i].hot=!!set[D[i].name];
-   paint();
- }catch(e){}}
- function pend(s){var a=[];try{a=JSON.parse(ls("sn_pend")||"[]")||[]}catch(e){a=[]}if(a.indexOf(s)<0)a.push(s);if(a.length>60)a=a.slice(-60);ss("sn_pend",JSON.stringify(a))}
- function flush(){var a=[];try{a=JSON.parse(ls("sn_pend")||"[]")||[]}catch(e){a=[]}if(!a.length)return;ss("sn_pend","[]");
-   for(var i=0;i<a.length;i++)(function(s){enq("/hit/"+NS+"/"+s,function(st,j){
-     if(st===429||st===0||st>=500)pend(s);else if(j&&typeof j.value==="number"){C[s]=j.value;save();apply()}
-   },true)})(a[i])}
- var busy=false;
- function refresh(){if(busy)return;var t=0;try{t=parseInt(ls("sn_taps_t"),10)||0}catch(e){t=0}
-   if(Date.now()-t<TTL)return;
-   var ns=names();if(!ns.length)return;
-   busy=true;ss("sn_taps_t",String(Date.now()));
-   var left=ns.length;
-   function one(){left--;if(left<=0){busy=false;apply()}}
-   for(var i=0;i<ns.length;i++)(function(nm){var s=slug(nm);enq("/get/"+NS+"/"+s,function(st,j){
-     if(j&&typeof j.value==="number"){C[s]=j.value;save()}
-     one()
-   })})(ns[i]);
-   setTimeout(function(){if(busy){busy=false;apply()}},3000+ns.length*(GAP+200))}
- function tap(name){if(!name)return;var s=slug(name),d={};
-   try{d=JSON.parse(ls("sn_tapped")||"{}")||{}}catch(e){d={}}
-   if(d[s])return;d[s]=1;ss("sn_tapped",JSON.stringify(d));
-   C[s]=(C[s]||0)+1;save();
-   setTimeout(apply,900);
-   enq("/hit/"+NS+"/"+s,function(st,j){if(st===429||st===0||st>=500)pend(s);else if(j&&typeof j.value==="number"){C[s]=j.value;save();setTimeout(apply,300)}},true)}
- document.addEventListener("click",function(ev){try{
-   var a=ev.target&&ev.target.closest?ev.target.closest(".card a[href]"):null;if(!a)return;
-   var h=(a.getAttribute("href")||"").toLowerCase();
-   if(h.indexOf("tel:")!==0&&h.indexOf("wa.me")<0&&h.indexOf("api.whatsapp")<0&&h.indexOf("whatsapp:")!==0)return;
-   var card=a.closest(".card"),nm="";
-   if(card){var f=card.querySelector(".fav");nm=f?(f.getAttribute("data-n")||""):"";
-     if(!nm){var e=card.querySelector(".n");nm=e?e.textContent.replace(/^\s+|\s+$/g,""):""}}
-   tap(nm)
- }catch(e){}},true);
- if(typeof window.setCsv==="function"){var _s=window.setCsv;window.setCsv=function(t){try{_s(t)}catch(e){}apply();refresh()}}
- window.addEventListener("load",function(){apply();setTimeout(function(){flush();refresh()},2200)});
- document.addEventListener("visibilitychange",function(){if(!document.hidden){apply();refresh()}});
- apply();
-})();
-</script>
-<div id="a2h"><div class="a2h-c"><button id="a2hx" type="button" aria-label="إغلاق">✕</button><div class="a2h-i">📲</div><div style="flex:1 1 auto;min-width:0"><div class="a2h-t" id="a2ht">ضيف دليل ناي على شاشتك</div><div class="a2h-s" id="a2hs2"></div></div><button id="a2hb" type="button">تثبيت</button></div></div>
+</script><div id="a2h"><div class="a2h-c"><button id="a2hx" type="button" aria-label="إغلاق">✕</button><div class="a2h-i">📲</div><div style="flex:1 1 auto;min-width:0"><div class="a2h-t" id="a2ht">ضيف دليل ناي على شاشتك</div><div class="a2h-s" id="a2hs2"></div></div><button id="a2hb" type="button">تثبيت</button></div></div>
 <script>
 (function(){
  var KEY="sn_a2hs",box=document.getElementById("a2h"),sb=document.getElementById("a2hs2"),btn=document.getElementById("a2hb");
