@@ -1,1 +1,1 @@
-__VER({"vc":60,"url":"https://kimosrour.github.io/dalil-nay/dalil-nay-60.apk"});
+__VER({"vc":70,"url":"https://kimosrour.github.io/dalil-nay/dalil-nay-70.apk"});
